@@ -1,4 +1,4 @@
-// boost-x-daily-20261216-2000 entry validator / publisher
+// boost-x-daily-20261216-2000 entry validator / publisher (deterministic, stdlib only)
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 const ACCOUNT = "0x31284";
@@ -29,4 +29,4 @@ data.posts.forEach((url, i) => {
 });
 mkdirSync(outputDir, { recursive: true });
 copyFileSync(file, join(outputDir, "POSTS.json"));
-console.log(`validated ${data.posts.length} posts`);
+console.log(`validated ${data.posts.length} posts for @${ACCOUNT}`);
